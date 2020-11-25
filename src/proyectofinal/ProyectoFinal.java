@@ -5,7 +5,7 @@ import java.util.Collections;
 
 public class ProyectoFinal {
 	
-	   void merge(int arr[], int l, int m, int r)
+	   void merge(int[] arr, int l, int m, int r)
 	    {
 	        // Find sizes of two subarrays to be merged
 	        int n1 = m - l + 1;
@@ -63,7 +63,7 @@ public class ProyectoFinal {
 	 
 	    // Main function that sorts arr[l..r] using
 	    // merge()
-	    void sort(int arr[], int l, int r)
+	    void sort(int[] arr, int l, int r)
 	    {
 	        if (l < r) 
 	        {
@@ -78,9 +78,24 @@ public class ProyectoFinal {
 	            merge(arr, l, m, r);
 	        }
 	    }
+	    
+	    
+	    
+	    void insertionSort(int arr[]) {  
+	        int n = arr.length;  
+	        for (int j = 1; j < n; j++) {  
+	        	int key = arr[j];  
+	            int i = j-1;  
+	            while ( (i > -1) && ( arr [i] > key ) ) {  
+	                arr [i+1] = arr [i];  
+	                i--;  
+	            }  
+	            arr[i+1] = key;  
+	        }  
+	    } 
 	 
 	    /* A utility function to print array of size n */
-	    static void printArray(int arr[])
+	    static void printArray(int[] arr)
 	    {
 	        int n = arr.length;
 	        for (int i = 0; i < n; ++i)
@@ -89,9 +104,9 @@ public class ProyectoFinal {
 	    }
 	 
 	    // Driver method
-	    public static void main(String args[])
+	    public static void main(int args[])
 	    {
-	    	int[] arr = new int[]{45, 23, 21, 4,76, 12, 1, 9, 10, 10000};
+	    	int [] arr = new int[]{45, 23, 21, 4,76, 12, 1,9, 10, 10000};
 	 
 	    	/*for (int i = 0; i < arr.length; i++) {
 	    	    arr[i] = i;
@@ -115,13 +130,13 @@ public class ProyectoFinal {
 	        //System.out.println("Merge Sort runtime: " + (endTime - startTime));
 	    }
 	    
-	    public static String realizarBusqueda(int[] arreglo, int datoBuscar) 
+	    public static String realizarBusqueda(int[] arr, int datoBuscar) 
 	    {
 	        String resultado = "";
-	        int tamaño = arreglo.length;
+	        int tamaño = arr.length;
 	        int mitad = tamaño / 2;
 	        
-	        if(arreglo[mitad] == datoBuscar) 
+	        if(arr[mitad] == datoBuscar) 
 	        {
 	            resultado = "El dato: " + datoBuscar + " existe en el arreglo.";
 	        }
@@ -131,14 +146,14 @@ public class ProyectoFinal {
 	            resultado = "El dato que desea buscar no se encuentra en el arreglo";
 	        }
 	        
-	        else if(arreglo[mitad] > datoBuscar) 
+	        else if(arr[mitad] > datoBuscar) 
 	        {
-	            return realizarBusqueda(Arrays.copyOfRange(arreglo, 0, mitad), datoBuscar);
+	            return realizarBusqueda(Arrays.copyOfRange(arr, 0, mitad), datoBuscar);
 	        }
 	        
 	        else 
 	        {
-	            return realizarBusqueda(Arrays.copyOfRange(arreglo, mitad+1, tamaño), datoBuscar);
+	            return realizarBusqueda(Arrays.copyOfRange(arr, mitad+1, tamaño), datoBuscar);
 	        }
 	        
 	        return resultado;
