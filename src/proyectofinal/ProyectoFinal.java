@@ -1,162 +1,127 @@
 package proyectofinal;
 
 import java.util.Arrays;
-import java.util.Collections;
+
 
 public class ProyectoFinal {
 	
-	   void merge(int[] arr, int l, int m, int r)
-	    {
-	        // Find sizes of two subarrays to be merged
-	        int n1 = m - l + 1;
-	        int n2 = r - m;
-	 
-	        /* Create temp arrays */
-	        int L[] = new int[n1];
-	        int R[] = new int[n2];
-	 
-	        /*Copy data to temp arrays*/
-	        for (int i = 0; i < n1; ++i)
-	            L[i] = arr[l + i];
-	        for (int j = 0; j < n2; ++j)
-	            R[j] = arr[m + 1 + j];
-	 
-	        /* Merge the temp arrays */
-	 
-	        // Initial indexes of first and second subarrays
-	        int i = 0, j = 0;
-	 
-	        // Initial index of merged subarry array
-	        int k = l;
-	        while (i < n1 && j < n2) 
-	        {
-	            if (L[i] <= R[j]) 
-	            {
-	                arr[k] = L[i];
-	                i++;
-	            }
+//	static String[] inputArray = {"DE 47894","LA 29635","Y 27362","EL 25628","QUE 24080","EN 23115", "LOS 19429" , "4","5","3","2","10"};
+	static int i,j,l,m,r, n1 ,n2;
+static void insertionSort (String[] inputArray, int i, int j){
+		String key;
+		System.out.println(Arrays.toString(inputArray));
+			  for (j = 1; j < inputArray.length; j++) { //the condition has changed
+			    key = inputArray[j];
+			    i = j - 1;
+			    while (i >= 0) {
+			      if (key.compareTo(inputArray[i]) > 0) {//here too
+			        break;
+			      }
+			      inputArray[i + 1] = inputArray[i];
+			      i--;
+			    }
+			    inputArray[i + 1] = key;
+//			    System.out.println(Arrays.toString(inputArray));
 
-	            else 
-	            {
-	                arr[k] = R[j];
-	                j++;
-	            }
-	            k++;
-	        }
-	 
-	        /* Copy remaining elements of L[] if any */
-	        while (i < n1) 
-	        {
-	            arr[k] = L[i];
-	            i++;
-	            k++;
-	        }
-	 
-	        /* Copy remaining elements of R[] if any */
-	        while (j < n2) 
-	        {
-	            arr[k] = R[j];
-	            j++;
-	            k++;
-	        }
-	    }
-	 
-	    // Main function that sorts arr[l..r] using
-	    // merge()
-	    void sort(int[] arr, int l, int r)
-	    {
-	        if (l < r) 
-	        {
-	            // Find the middle point
-	            int m = (l + r) / 2;
-	 
-	            // Sort first and second halves
-	            sort(arr, l, m);
-	            sort(arr, m + 1, r);
-	 
-	            // Merge the sorted halves
-	            merge(arr, l, m, r);
-	        }
-	    }
-	    
-	    
-	    
-	    void insertionSort(int arr[]) {  
-	        int n = arr.length;  
-	        for (int j = 1; j < n; j++) {  
-	        	int key = arr[j];  
-	            int i = j-1;  
-	            while ( (i > -1) && ( arr [i] > key ) ) {  
-	                arr [i+1] = arr [i];  
-	                i--;  
-	            }  
-	            arr[i+1] = key;  
-	        }  
-	    } 
-	 
-	    /* A utility function to print array of size n */
-	    static void printArray(int[] arr)
-	    {
-	        int n = arr.length;
-	        for (int i = 0; i < n; ++i)
-	            System.out.print(arr[i] + " ");
-	        System.out.println();
-	    }
-	 
-	    // Driver method
-	    public static void main(int args[])
-	    {
-	    	int [] arr = new int[]{45, 23, 21, 4,76, 12, 1,9, 10, 10000};
-	 
-	    	/*for (int i = 0; i < arr.length; i++) {
-	    	    arr[i] = i;
-	    	}*/
+			  }
+}
+static void sort(String[] inputArray, int l, int m) {
+
+		if (l < r) {
+			// Encuentra el punto medio del vector.
+			 m = (l + r) / 2;
+
+			// Divide la primera y segunda mitad (llamada recursiva).
+			sort(inputArray, l, m);
+			sort(inputArray, m + 1, r);
+
+			// Une las mitades.
+			merge(inputArray, l, m, r);
+
+		}
+}
+
+static void merge(String[] inputArray, int left, int middle, int right) {
+
+		//Encuentra el tamaño de los sub-vectores para unirlos.
+	   n1 = middle - left + 1;
+	   n2 = right - middle;
+
+	  //Vectores temporales.
+	  String  l[] = new String [n1];
+	  String  r[] = new String [n2];
+
+	  //Copia los datos a los arrays temporales.
+	  for (int i=0; i < n1; i++) {
+	    l[i] = inputArray[ left + i];
+	  }
+	  for (int j=0; i < n2; j++) {
+	    r[j] = inputArray[m + j + 1];
+	  }
+	  /* Une los vectorestemporales. */
+
+	  //Índices inicial del primer y segundo sub-vector.
+	  int i = 0, j = 0;
+
+	  //Índice inicial del sub-vector arr[].
+	  int k = left;
+
+	  //Ordenamiento.
+	  while (i < n1 && j < n2) {
+	    if (l[i].compareTo(r[j]) < 0) {
+	    	inputArray[k] = l[i];
 	    	
-	    	Collections.shuffle(Arrays.asList(arr));
-	    	
-	        System.out.println("Given Array");
-	        printArray(arr);
-	 
-	        //long startTime = System.nanoTime();
-	        //long endTime = System.nanoTime();
-	        ProyectoFinal ob = new ProyectoFinal();
-	        ob.sort(arr, 0, arr.length - 1);
-	 
-	        System.out.println("\nSorted array");
-	        printArray(arr);
-	        
-	        System.out.println(realizarBusqueda(arr, 12));
-	        
-	        //System.out.println("Merge Sort runtime: " + (endTime - startTime));
+	      i++;
+	    } else {
+	    	inputArray[k] = r[j];
+	        j++;
 	    }
-	    
-	    public static String realizarBusqueda(int[] arr, int datoBuscar) 
-	    {
-	        String resultado = "";
-	        int tamaño = arr.length;
-	        int mitad = tamaño / 2;
-	        
-	        if(arr[mitad] == datoBuscar) 
-	        {
-	            resultado = "El dato: " + datoBuscar + " existe en el arreglo.";
-	        }
-	        
-	        else if(tamaño == 1) 
-	        {
-	            resultado = "El dato que desea buscar no se encuentra en el arreglo";
-	        }
-	        
-	        else if(arr[mitad] > datoBuscar) 
-	        {
-	            return realizarBusqueda(Arrays.copyOfRange(arr, 0, mitad), datoBuscar);
-	        }
-	        
-	        else 
-	        {
-	            return realizarBusqueda(Arrays.copyOfRange(arr, mitad+1, tamaño), datoBuscar);
-	        }
-	        
-	        return resultado;
-	    }
+	    k++;
+	  }//Fin del while.
+
+	  /* Si quedan elementos por ordenar */
+	  //Copiar los elementos restantes de leftArray[].
+	  while (i < n1) {
+		  inputArray[k] = l[i];
+	    i++;
+	    k++;
+	  }
+	  //Copiar los elementos restantes de rightArray[].
+	  while (j < n2) {
+		  inputArray[k] = r[j];
+	    j++;
+	    k++;
+	 
+	  }
+	}
+
+public static void main(String[] args) {
+	
+	ProyectoFinal mergeSort = new ProyectoFinal();
+	String[] inputArray = {"DE 47894","LA 29635","Y 27362","EL 25628","QUE 24080","EN 23115", "LOS 19429" , "A 21","W 65","T 80","G 55","Z 99"};
+	
+//		int arr[] = { 5, 26, 12, 6, 1, 4, 7 };
+		int n = inputArray.length;
+
+   
+
+    System.out.println("Array original:");
+    for (String value : inputArray) {
+        System.out.print(value + " ");
+    }
+
+    System.out.println();
+
+    System.out.println("Array ordenado:");
+    mergeSort.sort(inputArray,0,n-1);
+    mergeSort.insertionSort(inputArray,0,n-1);
+    System.out.println(Arrays.toString(inputArray));
+    
+   
+}
+
+
+
+
 
 }
